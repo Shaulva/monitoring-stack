@@ -1,0 +1,6 @@
+all:
+  hosts:
+    monitoring-vm:
+      ansible_host: 192.168.1.46
+      ansible_user: julien
+      ansible_ssh_private_key_file: ~/.ssh/proxmox_provisioning

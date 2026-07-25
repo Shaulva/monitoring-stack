@@ -1,0 +1,44 @@
+---
+- name: Mettre à jour le cache apt
+  apt:
+    update_cache: yes
+
+- name: Installer les dépendances
+  apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+    state: present
+
+- name: Ajouter la clé GPG officielle Docker
+  apt_key:
+    url: https://download.docker.com/linux/debian/gpg
+    state: present
+
+- name: Ajouter le dépôt Docker
+  apt_repository:
+    repo: "deb [arch=amd64] https://download.docker.com/linux/debian {{ ansible_distribution_release }} stable"
+    state: present
+
+- name: Installer Docker et Docker Compose
+  apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-compose-plugin
+    state: present
+    update_cache: yes
+
+- name: Ajouter julien au groupe docker
+  user:
+    name: julien
+    groups: docker
+    append: yes
+
+- name: S'assurer que Docker est démarré et actif
+  systemd:
+    name: docker
+    state: started
+    enabled: yes

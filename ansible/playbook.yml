@@ -1,0 +1,6 @@
+---
+- name: Provisionner la VM de monitoring
+  hosts: monitoring-vm
+  become: yes
+  roles:
+    - docker
