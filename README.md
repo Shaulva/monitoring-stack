@@ -90,6 +90,8 @@ Un dashboard "vue essentielle" a été construit sur-mesure plutôt que d'import
 - Trafic réseau (in/out)
 - Statut serveur (UP/DOWN)
 
+<img width="1544" height="685" alt="Capture d&#39;écran 2026-07-25 210415" src="https://github.com/user-attachments/assets/d7a8bf43-ab94-46aa-9b16-9e644f7abc96" />
+
 ## Problèmes rencontrés et solutions
 
 Ce projet a été l'occasion de rencontrer (et résoudre) plusieurs erreurs classiques en provisioning Proxmox :
