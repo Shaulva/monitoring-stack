@@ -1,0 +1,20 @@
+---
+- name: Créer le dossier de destination sur la VM
+  file:
+    path: /opt/monitoring
+    state: directory
+    mode: "0755"
+
+- name: Copier les fichiers de la stack de monitoring
+  copy:
+    src: "{{ item }}"
+    dest: /opt/monitoring/
+  loop:
+    - monitoring/docker-compose.yml
+    - monitoring/prometheus
+    - monitoring/alertmanager
+
+- name: Lancer la stack avec Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/monitoring
+    state: present
