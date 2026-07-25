@@ -1,6 +1,6 @@
 all:
   hosts:
     monitoring-vm:
-      ansible_host: 192.168.1.46
-      ansible_user: julien
-      ansible_ssh_private_key_file: ~/.ssh/proxmox_provisioning
+      ansible_host: 192.168.1.X ( à changer )
+      ansible_user: user ( à changer )
+      ansible_ssh_private_key_file: ~/.ssh/clessh ( à changer )
