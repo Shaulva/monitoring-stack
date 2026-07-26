@@ -92,19 +92,6 @@ Un dashboard "vue essentielle" a été construit sur-mesure plutôt que d'import
 
 <img width="1544" height="685" alt="Capture d&#39;écran 2026-07-25 210415" src="https://github.com/user-attachments/assets/d7a8bf43-ab94-46aa-9b16-9e644f7abc96" />
 
-## Problèmes rencontrés et solutions
-
-Ce projet a été l'occasion de rencontrer (et résoudre) plusieurs erreurs classiques en provisioning Proxmox :
-
-| Erreur | Cause | Solution |
-|---|---|---|
-| `hostname lookup 'pve' failed` | Le node Proxmox ne s'appelle pas forcément `pve` | Vérifier le vrai nom du node (`hostname` sur le Proxmox) et l'utiliser dans `terraform.tfvars` |
-| `Permission check failed (Datastore.AllocateSpace)` | Le rôle attaché au token API ne couvrait pas les droits sur le stockage | Ajouter une permission sur `/storage/<storage>` avec le rôle `PVEDatastoreUser` |
-| `Permission check failed (SDN.Use)` | Permission réseau SDN manquante pour le bridge utilisé | Ajouter une permission sur `/sdn/zones/.../vmbr0` |
-| Console VM inaccessible (série et VGA) | Rendu console capricieux, sans lien avec le boot réel | Vérifier via `qm status --verbose` (trafic réseau présent = VM opérationnelle) puis se connecter directement en SSH |
-| `Permission denied (publickey)` en SSH | Tentative de connexion depuis la mauvaise machine (Proxmox au lieu de la VM de contrôle), ou sans préciser la bonne clé | Se connecter depuis la VM de contrôle avec `-i ~/.ssh/<clé_dédiée>`, ou déclarer un alias dans `~/.ssh/config` |
-
-
 ## Stack technique
 
 Terraform · Ansible · Docker · Prometheus · Grafana · Alertmanager · Node Exporter · cAdvisor · Proxmox VE
