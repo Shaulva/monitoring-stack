@@ -23,7 +23,7 @@ Stack de monitoring (Prometheus, Grafana, Alertmanager, Node Exporter, cAdvisor)
 
 ## Prérequis
 
-- Un hyperviseur Proxmox VE avec un template cloud-init Debian 12 déjà créé (voir section Template)
+- Un hyperviseur Proxmox VE avec un template cloud-init Debian 12 déjà créé
 - Terraform >= 1.5.0
 - Ansible + la collection `community.docker` (`ansible-galaxy collection install community.docker`)
 - Une clé SSH dédiée injectée dans le template
@@ -82,7 +82,7 @@ ansible-playbook playbook.yml
 
 ## Dashboard Grafana
 
-Un dashboard "vue essentielle" a été construit sur-mesure plutôt que d'importer un dashboard généraliste (souvent trop chargé pour être exploitable au quotidien). Il regroupe 5 panels clés :
+Un dashboard "vue essentielle" a été construit sur-mesure. Il regroupe 5 panels clés :
 
 - CPU utilisé (%)
 - RAM utilisée (%)
